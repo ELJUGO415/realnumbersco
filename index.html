@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Real Numbers — Real Estate Deal Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A0F1E;
+    --navy-mid: #111827;
+    --navy-light: #1a2340;
+    --gold: #C8A96E;
+    --gold-light: #DFC28A;
+    --cream: #F0EDE6;
+    --muted: #4a6080;
+    --text: #b8c4d8;
+    --border: #1e2d4a;
+    --green: #5dba7d;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px;
+    background: rgba(10,15,30,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      linear-gradient(135deg, rgba(200,169,110,0.04) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(30,45,74,0.3) 80px, rgba(30,45,74,0.3) 81px),
+      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(30,45,74,0.3) 80px, rgba(30,45,74,0.3) 81px);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--cream);
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text);
+    max-width: 560px;
+    margin-top: 32px;
+    font-weight: 300;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 16px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 16px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* NYSE BANNER */
+  .nyse-banner {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow: hidden;
+  }
+  .nyse-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+  .nyse-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .nyse-text strong { color: var(--cream); font-weight: 500; }
+
+  /* METRICS */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .metric { padding: 48px 40px; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: none; }
+  .metric-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--gold); line-height: 1; }
+  .metric-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2.5px; color: var(--muted); text-transform: uppercase; margin-top: 10px; line-height: 1.6; }
+
+  /* TRACK RECORD */
+  .track-record { padding: 100px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+  .track-left h2 { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 4vw, 52px); color: var(--cream); line-height: 1.1; letter-spacing: -1px; margin-bottom: 32px; }
+  .track-left p { font-size: 16px; color: var(--text); line-height: 1.9; margin-bottom: 20px; }
+  .track-left p strong { color: var(--cream); font-weight: 500; }
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-year { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--gold); padding-top: 3px; }
+  .timeline-content h4 { font-size: 16px; color: var(--cream); font-weight: 500; margin-bottom: 6px; }
+  .timeline-content p { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+  /* SERVICES */
+  .section { padding: 100px 60px; }
+  .section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 5vw, 56px); color: var(--cream); line-height: 1.1; letter-spacing: -1px; max-width: 600px; margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); }
+  .service-card { background: var(--navy-mid); padding: 48px; transition: background 0.2s; }
+  .service-card:hover { background: var(--navy-light); }
+  .service-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--muted); margin-bottom: 20px; }
+  .service-card h3 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--cream); margin-bottom: 16px; letter-spacing: -0.5px; }
+  .service-card p { font-size: 15px; color: var(--text); line-height: 1.8; }
+  .service-price { margin-top: 28px; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--gold); letter-spacing: 1px; }
+
+  /* INCLUDED */
+  .included { background: var(--navy-mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 100px 60px; }
+  .included-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; }
+  .include-item { display: flex; gap: 20px; align-items: flex-start; }
+  .include-icon { width: 40px; height: 40px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); font-family: 'DM Mono', monospace; font-size: 13px; }
+  .include-text h4 { font-size: 16px; color: var(--cream); font-weight: 500; margin-bottom: 6px; }
+  .include-text p { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+  /* SAMPLE */
+  .sample { padding: 100px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .sample-text h2 { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--cream); line-height: 1.1; letter-spacing: -1px; margin-bottom: 28px; }
+  .sample-text p { font-size: 16px; color: var(--text); line-height: 1.9; margin-bottom: 20px; }
+  .deal-visual { background: var(--navy-mid); border: 1px solid var(--border); padding: 48px; }
+  .deal-header { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--cream); margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .deal-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 13px; }
+  .deal-row:last-child { border-bottom: none; }
+  .deal-label { color: var(--muted); letter-spacing: 1px; }
+  .deal-val { color: var(--cream); }
+  .deal-val.positive { color: var(--green); }
+  .deal-val.gold { color: var(--gold); }
+
+  /* CONTACT */
+  .contact { background: var(--navy-mid); border-top: 1px solid var(--border); padding: 100px 60px; }
+  .contact-inner { max-width: 600px; }
+  .contact h2 { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--cream); letter-spacing: -1px; margin-bottom: 16px; }
+  .contact-sub { color: var(--text); margin-bottom: 48px; font-size: 16px; }
+  .form-group { margin-bottom: 24px; }
+  .form-group label { display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; background: var(--navy); border: 1px solid var(--border); color: var(--cream); padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { min-height: 140px; resize: vertical; }
+  .form-group select option { background: var(--navy); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--cream); }
+  .footer-logo span { color: var(--gold); }
+  .footer-right { text-align: right; }
+  .footer-right p { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; line-height: 2; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { padding: 120px 24px 80px; }
+    .nyse-banner { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+    .nyse-text { font-size: 12px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metric { padding: 32px 24px; }
+    .metric:nth-child(2) { border-right: none; }
+    .metric:nth-child(3) { border-top: 1px solid var(--border); }
+    .section { padding: 72px 24px; }
+    .track-record { grid-template-columns: 1fr; padding: 72px 24px; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .included { padding: 72px 24px; }
+    .included-grid { grid-template-columns: 1fr; gap: 32px; }
+    .sample { grid-template-columns: 1fr; padding: 72px 24px; gap: 48px; }
+    .contact { padding: 72px 24px; }
+    footer { flex-direction: column; gap: 20px; padding: 32px 24px; text-align: center; }
+    .footer-right { text-align: center; }
+    .hero-cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Real<span>Numbers</span></div>
+  <a href="#contact">Submit a Deal →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Institutional-Grade · Real Estate Deal Analysis</div>
+  <h1>The math doesn't<br/><em>lie.</em></h1>
+  <p class="hero-sub">Independent deal analysis for residential real estate investors — built on a track record of underwriting 400 homes and $75M+ in acquisitions for institutional investors. No hype. Just the numbers.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Submit a Deal</a>
+    <a href="#track-record" class="btn-secondary">Our Track Record</a>
+  </div>
+</section>
+
+<div class="nyse-banner">
+  <div class="nyse-tag">Track Record</div>
+  <div class="nyse-text">
+    Co-led acquisition of <strong>400 homes · $75M+ · Northern California · 2009–2011</strong> &nbsp;·&nbsp; Portfolio ranked <strong>#1 in the company's national footprint</strong> by average rent &nbsp;·&nbsp; Company went public on the <strong>New York Stock Exchange</strong>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-num">$75M+</div>
+    <div class="metric-label">In deals personally<br/>underwritten</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">400</div>
+    <div class="metric-label">Homes acquired &amp;<br/>analyzed 2009–2011</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">#1</div>
+    <div class="metric-label">Portfolio by avg rent<br/>across national footprint</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">NYSE</div>
+    <div class="metric-label">Company taken public<br/>on the stock exchange</div>
+  </div>
+</div>
+
+<section class="track-record" id="track-record">
+  <div class="track-left">
+    <div class="section-label">Background</div>
+    <h2>Institutional experience.<br/>Independent analysis.</h2>
+    <p>Real Numbers was built by an analyst who co-led one of the most aggressive institutional acquisition campaigns in California real estate history — buying 400 single-family homes across Northern California between 2009 and 2011, at the bottom of the market, targeting top-tier returns for institutional investors.</p>
+    <p>Deals were sourced from <strong>short sales and auctions</strong>. One walkthrough. No second look. Renovation budgets, rent projections, and return targets had to be nailed on the spot — because at auction, hesitation costs you the deal.</p>
+    <p>That Northern California portfolio became the <strong>strongest in the company's national footprint</strong> by average rental income. The company grew, went public, and <strong>rang the bell on the New York Stock Exchange.</strong></p>
+    <p>That same framework — stress-tested in the worst market in a generation, built for institutional capital — is now available to individual investors at any deal size.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2009</div>
+      <div class="timeline-content">
+        <h4>Distressed Market. Maximum Opportunity.</h4>
+        <p>Begin acquiring SFR assets in Northern California via short sales and auctions. Full renovation underwriting completed after a single walkthrough — no second chances.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2009–11</div>
+      <div class="timeline-content">
+        <h4>400 Homes · $75M+ Deployed</h4>
+        <p>Co-led acquisition and renovation underwriting of 400 homes targeting institutional investor return thresholds. Portfolio delivers the highest average rents in the company's national footprint.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2012</div>
+      <div class="timeline-content">
+        <h4>NYSE Opening Bell</h4>
+        <p>Silver Bay Realty Trust goes public on the New York Stock Exchange. The Northern California portfolio stands as the company's top-performing market.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2026</div>
+      <div class="timeline-content">
+        <h4>Real Numbers Launches</h4>
+        <p>Institutional-grade deal analysis — now available to individual investors. Same framework. No minimum check size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" style="background:var(--navy-mid);border-top:1px solid var(--border);">
+  <div class="section-label">What We Offer</div>
+  <h2>Four ways to work together.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01 —</div>
+      <h3>Single Deal Report</h3>
+      <p>Send us a deal. We run the full analysis — cash-on-cash return, cap rate, DSCR, rent projections, renovation stress-test, and a plain-English buy/pass recommendation with the reasoning behind it.</p>
+      <div class="service-price">$197 per report · 48hr delivery</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02 —</div>
+      <h3>Monthly Retainer</h3>
+      <p>For active investors evaluating multiple deals per month. Includes up to 3 deal reports, a monthly market brief on your target market, and async Q&amp;A via email. Built for buy-and-hold investors scaling a portfolio.</p>
+      <div class="service-price">$497/mo · Up to 3 deals</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03 —</div>
+      <h3>ADU Feasibility Analysis</h3>
+      <p>Purpose-built for accessory dwelling unit projects. We model build cost vs. rent yield, financing structure, timeline to cash-flow positive, and whether the ADU meaningfully improves total return.</p>
+      <div class="service-price">$297 per analysis</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04 —</div>
+      <h3>Portfolio Review</h3>
+      <p>Already own properties? We review your rent roll, identify underperforming assets, model refinance scenarios, and flag where a cost segregation study or ADU addition moves the needle most.</p>
+      <div class="service-price">Starting at $497</div>
+    </div>
+  </div>
+</section>
+
+<section class="included">
+  <div class="section-label">Inside Every Report</div>
+  <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,52px);color:var(--cream);letter-spacing:-1px;max-width:560px;">What you actually get.</h2>
+  <div class="included-grid">
+    <div class="include-item">
+      <div class="include-icon">01</div>
+      <div class="include-text"><h4>Full Cash Flow Model</h4><p>Year 1–5 projection. Gross rents, vacancy, operating expenses, debt service, and net cash flow — all built out.</p></div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">02</div>
+      <div class="include-text"><h4>Key Metrics Dashboard</h4><p>Cap rate, cash-on-cash, gross rent multiplier, DSCR, and break-even occupancy in one clean summary.</p></div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">03</div>
+      <div class="include-text"><h4>Rent Comparables</h4><p>Current market rent analysis for the subject property's unit mix, sourced from active listings and recent lease data.</p></div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">04</div>
+      <div class="include-text"><h4>Downside Stress Test</h4><p>What happens if rents drop 10%? Vacancy runs at 15%? We model the floor so there are no surprises.</p></div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">05</div>
+      <div class="include-text"><h4>Financing Comparison</h4><p>Conventional vs. DSCR vs. portfolio loan — modeled side by side before you ever talk to a lender.</p></div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">06</div>
+      <div class="include-text"><h4>Plain-English Summary</h4><p>One page. What the numbers say, what the risks are, and a clear recommendation. No jargon.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sample">
+  <div class="sample-text">
+    <div class="section-label">Sample Output</div>
+    <h2>What a Real Numbers report looks like.</h2>
+    <p>Every report starts with the inputs you provide — address, asking price, current rents, estimated renovation — and builds to a clear bottom line.</p>
+    <p>The example here is based on a real ADU development in a California college market. Numbers are real. Conclusion was: build it.</p>
+  </div>
+  <div class="deal-visual">
+    <div class="deal-header">Deal Summary — 4-Bed ADU · Central Coast CA</div>
+    <div class="deal-row"><span class="deal-label">PROPERTY TYPE</span><span class="deal-val">ADU / Student Rental</span></div>
+    <div class="deal-row"><span class="deal-label">ALL-IN COST</span><span class="deal-val">$398,000</span></div>
+    <div class="deal-row"><span class="deal-label">GROSS MONTHLY RENT</span><span class="deal-val">$3,800</span></div>
+    <div class="deal-row"><span class="deal-label">NET OPERATING INCOME</span><span class="deal-val positive">$27,200/yr</span></div>
+    <div class="deal-row"><span class="deal-label">CAP RATE</span><span class="deal-val gold">6.8%</span></div>
+    <div class="deal-row"><span class="deal-label">CASH-ON-CASH</span><span class="deal-val positive">7.4%</span></div>
+    <div class="deal-row"><span class="deal-label">DSCR</span><span class="deal-val positive">1.18x ✓</span></div>
+    <div class="deal-row"><span class="deal-label">RECOMMENDATION</span><span class="deal-val gold">→ BUILD</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get Started</div>
+    <h2>Submit a deal.</h2>
+    <p class="contact-sub">Fill out the form below. We'll follow up within 24 hours. No phone calls required to get started.</p>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="First and last name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Single Deal Report — $197</option>
+          <option>Monthly Retainer — $497/mo</option>
+          <option>ADU Feasibility Analysis — $297</option>
+          <option>Portfolio Review — from $497</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us about the deal</label>
+        <textarea placeholder="Property type, location, asking price, current rents (if any), what you're trying to figure out..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;text-align:center;font-size:13px;border:none;">Submit for Analysis →</button>
+    </form>
+    <div id="success-msg" style="display:none;margin-top:24px;padding:24px;border:1px solid var(--gold);color:var(--gold);font-family:'DM Mono',monospace;font-size:13px;letter-spacing:1px;">
+      ✓ Received. We'll be in touch within 24 hours.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Real<span>Numbers</span></div>
+  <div class="footer-right">
+    <p>realnumbersco.com</p>
+    <p>realnumbersco@gmail.com</p>
+    <p style="margin-top:8px;">© 2026 Real Numbers · Real Estate Deal Analysis</p>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.querySelector('form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
+</body>
+</html>
