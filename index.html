@@ -133,13 +133,25 @@
   .services h2 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 4vw, 48px); color: var(--navy); letter-spacing: -0.5px; margin-bottom: 14px; }
   .services-sub { font-size: 17px; color: var(--text-light); margin-bottom: 52px; max-width: 560px; line-height: 1.85; }
   .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+  /* PUZZLE BANNER */
+  .puzzle-banner { background: var(--gold-pale); border: 1px solid rgba(200,146,42,0.2); border-radius: 16px; padding: 36px 40px; margin-bottom: 32px; display: flex; align-items: center; gap: 28px; }
+  .puzzle-emoji { font-size: 48px; flex-shrink: 0; }
+  .puzzle-text h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.3px; }
+  .puzzle-text p { font-size: 15px; color: var(--text-light); line-height: 1.8; }
+
   .service-card { background: white; border: 1px solid var(--cream-border); padding: 40px; border-radius: 14px; box-shadow: 0 2px 16px var(--shadow); transition: all 0.25s; position: relative; }
   .service-card:hover { box-shadow: 0 10px 36px var(--shadow-md); transform: translateY(-3px); }
   .service-card.featured { border: 2px solid var(--gold); }
+  .service-card.puzzle-card { border: 2px solid rgba(200,146,42,0.3); background: linear-gradient(135deg, white 0%, var(--gold-pale) 100%); grid-column: 1 / -1; }
   .featured-tag { position: absolute; top: -13px; left: 28px; background: var(--gold); color: white; padding: 3px 14px; border-radius: 5px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .new-tag { position: absolute; top: -13px; left: 28px; background: var(--green); color: white; padding: 3px 14px; border-radius: 5px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
   .service-emoji { font-size: 32px; margin-bottom: 20px; display: block; }
   .service-card h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 10px; }
   .service-card > p { font-size: 14px; color: var(--text-light); line-height: 1.8; margin-bottom: 24px; }
+  .puzzle-card-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .puzzle-card-left p { font-size: 15px; color: var(--text-light); line-height: 1.85; margin-bottom: 16px; }
+  .puzzle-card-left p strong { color: var(--text); font-weight: 600; }
   .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .price-main { font-size: 30px; font-weight: 700; color: var(--navy); }
   .price-note { font-size: 14px; color: var(--text-lighter); }
@@ -147,6 +159,11 @@
   .service-features { border-top: 1px solid var(--cream-border); padding-top: 20px; }
   .sf { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-light); padding: 5px 0; line-height: 1.5; }
   .sf::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .use-examples { background: white; border: 1px solid var(--cream-border); border-radius: 10px; padding: 24px; }
+  .use-examples h4 { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 16px; font-family: 'DM Mono', monospace; }
+  .use-example { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--cream-border); font-size: 13px; color: var(--text-light); line-height: 1.5; }
+  .use-example:last-child { border-bottom: none; }
+  .use-example::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
 
   /* TESTIMONIALS */
   .testimonials { padding: 100px 60px; background: white; }
@@ -179,7 +196,6 @@
   .timeline-item { display: grid; grid-template-columns: 80px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--cream-border); }
   .timeline-item:last-child { border-bottom: none; }
   .timeline-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 1px; padding-top: 3px; line-height: 1.6; font-weight: 500; }
-  .timeline-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
   .timeline-content h4 { font-size: 15px; color: var(--navy); font-weight: 600; margin-bottom: 5px; }
   .timeline-content p { font-size: 13px; color: var(--text-light); line-height: 1.7; }
 
@@ -265,6 +281,8 @@
     .how { padding: 72px 24px; }
     .services { padding: 72px 24px; }
     .services-grid { grid-template-columns: 1fr; }
+    .puzzle-banner { flex-direction: column; gap: 16px; }
+    .puzzle-card-inner { grid-template-columns: 1fr; gap: 28px; }
     .testimonials { padding: 72px 24px; }
     .reviews-grid { grid-template-columns: 1fr; }
     .track { padding: 72px 24px; }
@@ -331,7 +349,7 @@
       </div>
       <div class="who-card">
         <span class="who-emoji">🏗️</span>
-        <h3>ADU & Development Buyers</h3>
+        <h3>ADU & Value-Add Buyers</h3>
         <p>You're considering adding an ADU, converting a garage, or doing a value-add renovation. You need to know if the cost of the project is justified by the return it generates.</p>
       </div>
     </div>
@@ -438,7 +456,7 @@
         <div class="step-num">2</div>
         <div class="step-content">
           <h3>We confirm and collect any missing details</h3>
-          <p>Within a few hours we'll review your submission and follow up by email if we need anything else. We'll confirm the scope of the report and send you a simple invoice. No surprises.</p>
+          <p>Within a few hours we'll review your submission and follow up by email if we need anything else. We'll confirm the scope of the report and send a simple invoice. No surprises.</p>
           <span class="step-time">⏱ Response within a few hours</span>
         </div>
       </div>
@@ -468,6 +486,16 @@
     <div class="section-label">Services & Pricing</div>
     <h2>Straightforward pricing.<br/>No surprises.</h2>
     <p class="services-sub">Choose the service that fits where you are. Not sure which one? Submit a deal and we'll recommend the right fit.</p>
+
+    <!-- PUZZLE BANNER -->
+    <div class="puzzle-banner">
+      <div class="puzzle-emoji">🧩</div>
+      <div class="puzzle-text">
+        <h3>Every piece of real estate is a puzzle — let us help you connect the pieces.</h3>
+        <p>Beyond the numbers, every property has untapped potential waiting to be discovered. Real Numbers doesn't just tell you if your current deal works — we help you see what it <em>could</em> become. Zoning, density, highest and best use, value-add opportunities — we look at the whole picture so you never leave money on the table.</p>
+      </div>
+    </div>
+
     <div class="services-grid">
       <div class="service-card featured">
         <div class="featured-tag">Most Popular</div>
@@ -525,6 +553,43 @@
           <div class="sf">ADU & value-add opportunity flags</div>
         </div>
       </div>
+
+      <!-- HIGHEST & BEST USE — FULL WIDTH -->
+      <div class="service-card puzzle-card">
+        <div class="new-tag">New</div>
+        <div class="puzzle-card-inner">
+          <div class="puzzle-card-left">
+            <span class="service-emoji">🧩</span>
+            <h3>Highest & Best Use Analysis</h3>
+            <p>Most investors only see what a property <em>is</em>. The biggest opportunities come from seeing what it <em>could be.</em></p>
+            <p>Every piece of real estate exists within a framework of zoning codes, density allowances, overlay districts, and local regulations — and most owners have never had anyone review theirs. A property that looks like a simple single-family home might be eligible for a lot split, an ADU addition, a garage conversion, a short-term rental license, or a rezoning that dramatically increases its value.</p>
+            <p><strong>We research the rules, identify the opportunities, and show you every legal path to a higher return.</strong></p>
+            <div class="price-row" style="margin-top:24px;"><div class="price-main">$297</div><div class="price-note">per analysis</div></div>
+            <div class="price-delivery">✓ Delivered within 48–72 hours</div>
+            <div class="service-features">
+              <div class="sf">Zoning code & overlay district review</div>
+              <div class="sf">Density & lot split eligibility</div>
+              <div class="sf">ADU & JADU potential assessment</div>
+              <div class="sf">Short-term vs. long-term rental comparison</div>
+              <div class="sf">Value-add opportunity ranking</div>
+              <div class="sf">Plain-English summary of every legal option</div>
+            </div>
+          </div>
+          <div class="puzzle-card-right">
+            <div class="use-examples">
+              <h4>Real Questions This Answers</h4>
+              <div class="use-example">Can I legally split this lot and build a second home?</div>
+              <div class="use-example">Is my garage eligible for an ADU conversion under current code?</div>
+              <div class="use-example">Could this single-family home be rezoned or used as a duplex?</div>
+              <div class="use-example">What does SB-9 mean for my specific property in California?</div>
+              <div class="use-example">Would a short-term rental license be approved in this zone?</div>
+              <div class="use-example">Is there unused density on my lot I'm not taking advantage of?</div>
+              <div class="use-example">What's the single highest-return improvement I could make?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -579,7 +644,7 @@
     <div class="track-left">
       <div class="section-label">Our Background</div>
       <h2>Institutional experience.<br/>Now available to you.</h2>
-      <p>Real Numbers was built by an analyst and operator with over 15 years across every dimension of residential real estate — from buying 400 distressed homes for Wall Street to managing 100+ apartment complexes on the West Coast to developing his own active portfolio today.</p>
+      <p>Real Numbers was built by an analyst and operator with over 15 years across every dimension of residential real estate — from buying 400 distressed homes for institutional investors to managing 100+ apartment complexes on the West Coast to developing his own active portfolio today.</p>
       <p>The analytical framework behind every report was forged at <strong>Silver Bay Realty Trust</strong>, where deals were underwritten after a single walkthrough at auction — with institutional capital on the line and no margin for error. That portfolio ranked <strong>#1 nationally by average rent</strong>. Silver Bay went public on the NYSE.</p>
       <p>That same rigor now goes into every report Real Numbers produces — regardless of deal size.</p>
       <div class="stats-row">
@@ -594,7 +659,7 @@
         <div class="timeline-year">2009–2014</div>
         <div class="timeline-content">
           <h4>Silver Bay Realty Trust</h4>
-          <p>Co-led acquisition of 400 SFR homes across Northern California via short sales and auctions. $75M+ deployed for institutional investors. Renovation underwriting completed after single walkthroughs. Portfolio ranked #1 nationally by average rent. Company goes public on the NYSE.</p>
+          <p>Co-led acquisition of 400 SFR homes across Northern California via short sales and auctions. $75M+ deployed for institutional investors. Renovation underwriting after single walkthroughs. Portfolio ranked #1 nationally by average rent. Company goes public on the NYSE.</p>
         </div>
       </div>
       <div class="timeline-item">
@@ -608,7 +673,7 @@
         <div class="timeline-year">2018–2023</div>
         <div class="timeline-content">
           <h4>EAH Housing — Director of Facilities</h4>
-          <p>Directed facilities operations across 100+ apartment complexes in Marin County, Los Angeles, and Hawaii for one of the West Coast's leading nonprofit housing developers.</p>
+          <p>Directed facilities operations across 100+ apartment complexes spanning Marin County, Los Angeles, and Hawaii for one of the West Coast's leading nonprofit housing developers.</p>
         </div>
       </div>
       <div class="timeline-item">
@@ -678,6 +743,7 @@
           <option>Monthly Retainer — $497/mo</option>
           <option>ADU Feasibility Analysis — $297</option>
           <option>Portfolio Review — from $497</option>
+          <option>Highest &amp; Best Use Analysis — $297</option>
         </select>
       </div>
       <div class="form-group">
