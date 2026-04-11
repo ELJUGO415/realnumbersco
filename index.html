@@ -188,17 +188,24 @@
 
   /* BACKGROUND */
   .background { padding: 80px 60px; background: var(--cream-dark); }
-  .background-inner { max-width: 860px; margin: 0 auto; }
-  .background .section-h2 { color: var(--navy); margin-bottom: 8px; }
-  .bg-hero-line { font-family: 'DM Serif Display', serif; font-size: clamp(16px, 2vw, 20px); color: var(--gold); font-style: italic; margin-bottom: 36px; line-height: 1.5; }
-  .bg-narrative p { font-size: 16px; color: var(--text-light); line-height: 1.95; margin-bottom: 22px; }
-  .bg-narrative p strong { color: var(--text); font-weight: 600; }
-  .bg-narrative p em { color: var(--navy); font-style: normal; font-weight: 600; }
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+  .background-inner { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .bg-left .section-h2 { color: var(--navy); margin-bottom: 8px; }
+  .bg-hero-line { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--gold); font-style: italic; margin-bottom: 32px; line-height: 1.6; max-width: 480px; }
+  .bg-left p { font-size: 15px; color: var(--text-light); line-height: 1.9; margin-bottom: 18px; }
+  .bg-left p strong { color: var(--text); font-weight: 600; }
+  .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 32px; }
   .stat-box { background: white; border: 1px solid var(--cream-border); padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px var(--shadow); }
-  .stat-num { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--navy); line-height: 1; margin-bottom: 5px; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 34px; color: var(--navy); line-height: 1; margin-bottom: 5px; }
   .stat-num span { color: var(--gold); }
   .stat-label { font-size: 11px; color: var(--text-lighter); line-height: 1.5; }
+  .bg-right { background: white; border: 1px solid var(--cream-border); border-radius: 14px; padding: 32px; box-shadow: 0 4px 20px var(--shadow); }
+  .bg-right-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+  .bg-right-sub { font-size: 12px; color: var(--text-lighter); font-family: 'DM Mono', monospace; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--cream-border); }
+  .exp-item { padding: 18px 0; border-bottom: 1px solid var(--cream-border); }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-years { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 5px; font-weight: 500; }
+  .exp-role { font-size: 15px; color: var(--navy); font-weight: 600; margin-bottom: 4px; }
+  .exp-desc { font-size: 13px; color: var(--text-light); line-height: 1.65; }
 
   /* CONTACT */
   .contact { padding: 80px 60px; background: var(--navy); }
@@ -258,7 +265,8 @@
     .testimonials { padding: 60px 24px; }
     .reviews-grid { grid-template-columns: 1fr; gap: 14px; }
     .background { padding: 60px 24px; }
-    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .background-inner { grid-template-columns: 1fr; gap: 40px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
     .contact { padding: 60px 24px; }
     .form-row { grid-template-columns: 1fr; gap: 0; }
     footer { padding: 32px 24px 20px; }
@@ -599,34 +607,49 @@
 <!-- BACKGROUND -->
 <section class="background" id="background">
   <div class="background-inner">
-    <div class="section-label">Our Background</div>
-    <h2 class="section-h2">Built on real deals.<br/>Real pressure. Real money.</h2>
-    <p class="bg-hero-line">When the market collapsed in 2009, some people saw catastrophe. We saw opportunity.</p>
+    <div class="bg-left">
+      <div class="section-label">Our Background</div>
+      <h2 class="section-h2">Built on real deals.<br/>Real pressure. Real money.</h2>
+      <p class="bg-hero-line">In 2009, at the bottom of one of the worst real estate markets in history, the team behind Real Numbers was buying distressed homes at auction across Northern California — one walkthrough, no second chances, institutional capital on the line. Every renovation budget and rent projection had to be right the first time.</p>
 
-    <div class="bg-narrative">
-      <p>While others pulled back, we went to work — driving neighborhoods street by street, walking houses that nobody wanted, estimating rehabs on the spot, and showing up at the courthouse steps to bid at auction. When a short sale came through, we moved fast. Over the course of several years, that process produced a portfolio of <em>400 homes purchased and fully renovated</em> across Northern California, representing over <strong>$100 million in acquisitions</strong> — assembled for institutional investors who demanded top-tier returns and got them. That portfolio became the highest-performing in the company's national footprint by average rent. The company, <strong>Silver Bay Realty Trust</strong>, went public on the New York Stock Exchange.</p>
+      <p>That work, done at <strong>Silver Bay Realty Trust</strong>, resulted in over 400 homes purchased and fully renovated, more than <strong>$100 million deployed</strong>, and a Northern California portfolio that became the highest-performing in Silver Bay's national footprint by average rent. Silver Bay went public on the New York Stock Exchange.</p>
 
-      <p>From there, the work shifted from acquisition to operations — directing large-scale capital improvement programs across more than <strong>100 apartment complexes</strong> on the West Coast, from Marin County to Los Angeles to Hawaii. That experience on the asset management side — understanding what breaks, what costs money, and what actually drives value after the deal closes — is something most deal analysts simply don't have.</p>
+      <p>After Silver Bay, the same operator moved into large-scale multifamily operations at <strong>EAH Housing</strong> as Director of Facilities — overseeing day-to-day operations and directing large-scale capital improvement programs across more than 100 apartment complexes in Marin County, Los Angeles, and Hawaii. That's not just acquisition experience. That's understanding what happens after the deal closes — at scale, with hundreds of residents across dozens of properties depending on decisions made from a desk.</p>
 
-      <p>Today the work continues on the development side. A multifamily lot in the Central Coast California student rental market is currently home to two active ADU projects — a completed garage conversion and a new 4-bedroom unit currently under construction. First you understand the zoning. Then you see what the lot can hold. Then you build it, stabilize it, and use the equity to move to the next one. That's the highest and best use framework in practice — and it's the same lens applied to every Real Numbers engagement.</p>
+      <p>Today: active developer and investor with a live portfolio in the Central Coast California student rental market, including a ground-up new construction ADU coming online this summer — timed specifically to capture the student rental market before the fall semester begins. In real estate, timing is everything.</p>
+
+      <p>That's the experience behind every Real Numbers report.</p>
+
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">$100<span>M+</span></div><div class="stat-label">In residential acquisitions personally underwritten</div></div>
+        <div class="stat-box"><div class="stat-num">400<span>+</span></div><div class="stat-label">Homes purchased &amp; renovated for institutional investors</div></div>
+        <div class="stat-box"><div class="stat-num">100<span>+</span></div><div class="stat-label">Apartment complexes managed &amp; improved</div></div>
+        <div class="stat-box"><div class="stat-num"><span>NYSE</span></div><div class="stat-label">Silver Bay Realty Trust taken public</div></div>
+      </div>
     </div>
 
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-num">$100<span>M+</span></div>
-        <div class="stat-label">In residential acquisitions personally underwritten</div>
+    <div class="bg-right">
+      <div class="bg-right-title">Experience at a Glance</div>
+      <div class="bg-right-sub">15+ Years · Every Side of the Table</div>
+      <div class="exp-item">
+        <div class="exp-years">2009 – 2014</div>
+        <div class="exp-role">Silver Bay Realty Trust</div>
+        <div class="exp-desc">Co-led acquisition of 400+ distressed SFR homes across Northern California via short sales and auctions. $100M+ deployed for institutional investors. Portfolio ranked #1 within Silver Bay's national footprint by average rent. Company went public on the NYSE.</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">400<span>+</span></div>
-        <div class="stat-label">Homes acquired &amp; renovated for institutional investors</div>
+      <div class="exp-item">
+        <div class="exp-years">2014 – 2018</div>
+        <div class="exp-role">Real Estate Development — Delaware</div>
+        <div class="exp-desc">Land acquisition and entitlement work in Georgetown, Delaware. Navigated full subdivision and platting process to convert raw land into individual buildable lots ready for sale.</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">100<span>+</span></div>
-        <div class="stat-label">Apartment complexes managed &amp; improved</div>
+      <div class="exp-item">
+        <div class="exp-years">2018 – 2023</div>
+        <div class="exp-role">EAH Housing — Director of Facilities</div>
+        <div class="exp-desc">Directed operations and large-scale capital improvement programs across 100+ apartment complexes in Marin County, Los Angeles, and Hawaii.</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num"><span>NYSE</span></div>
-        <div class="stat-label">Silver Bay Realty Trust taken public</div>
+      <div class="exp-item">
+        <div class="exp-years">2023 – Present</div>
+        <div class="exp-role">Independent Developer &amp; Investor</div>
+        <div class="exp-desc">Active development of a multi-unit portfolio in the Central Coast California student rental market. Ground-up new construction ADU coming online summer 2026.</div>
       </div>
     </div>
   </div>
